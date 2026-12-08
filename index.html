@@ -5,39 +5,107 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name='impact-site-verification' value='ca42bb89-a870-4693-88af-b7effe556639'>
 <title>Playnido</title>
-<meta name="description" content="Playnido is a free, console-style game launcher for Windows.">
+<meta name="description" content="Playnido is a free, console-style game launcher for Windows. All your games, consoles, apps and friends in one place, made for the couch and the controller.">
+<meta property="og:title" content="Playnido: your PC, as a console">
+<meta property="og:description" content="A free, console-style game launcher for Windows. No ads, no account.">
+<meta property="og:image" content="https://playnido2.github.io/playnido/img/juegos.jpg">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<main>
-<header>
+<body class="home">
+<header class="top">
   <a class="logo" href="./">Play<b>nido</b></a>
-  <nav><a href="./" aria-current="page">Home</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="https://github.com/playnido2/playnido/issues">Contact</a></nav>
+  <nav><a href="#features">Features</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="https://github.com/playnido2/playnido/issues">Contact</a></nav>
 </header>
 
-<h1>A console-style launcher for Windows</h1>
-<p>Playnido is a free game launcher for Windows, built to be used from the couch with a controller. It brings your PC games (Steam, Epic Games, GOG, Xbox app and others) together in one full-screen interface, along with your playtime, achievements and friends.</p>
-
-<div class="card">
-  <h3>Nintendo Switch friends</h3>
-  <p>Optionally, Playnido can show your Nintendo Switch friends and what they are playing, the same information you see on the console. To do that it uses the <a href="https://github.com/samuelthomas2774/nxapi-znca-api">nxapi-znca-api</a> service. Playnido explains this and asks for your confirmation before you sign in with your Nintendo Account. Details are in the <a href="privacy.html">privacy policy</a>.</p>
-</div>
-
-<h2>How it works</h2>
-<ul>
-  <li>Playnido runs entirely on your PC. There is no Playnido account and no Playnido server.</li>
-  <li>It is free: no ads, no subscriptions, no paid features.</li>
-  <li>Accounts you connect (stores, consoles) stay on your PC, and you can disconnect them at any time.</li>
-</ul>
-
-<section class="lang" lang="es">
-  <h2>En español</h2>
-  <p>Playnido es un launcher gratuito para Windows, pensado para usarse desde el sofá con mando. Reúne tus juegos de PC (Steam, Epic Games, GOG, la app de Xbox y otros) en una sola pantalla, con tus horas, tus logros y tus amigos.</p>
-  <p>Si quieres, también puede enseñarte a tus amigos de Nintendo Switch y a qué juegan, usando el servicio <a href="https://github.com/samuelthomas2774/nxapi-znca-api">nxapi-znca-api</a>. Antes de iniciar sesión con tu cuenta Nintendo, Playnido te lo explica y te pide que lo confirmes. Todo funciona en tu PC: no hay cuenta ni servidor de Playnido, y es gratis, sin anuncios.</p>
+<section class="hero">
+  <div class="glow"></div>
+  <h1>Your PC,<br>as a console.</h1>
+  <p class="lead">A free launcher for Windows, made for the couch and the controller. All your games, your consoles, your apps and your friends, in one full-screen place.</p>
+  <div class="cta">
+    <a class="btn" href="https://github.com/playnido2/playnido-launcher/releases/latest/download/PlaynidoSetup.exe">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>
+      Download for Windows
+    </a>
+    <span class="small">Windows 10 / 11 · 64-bit · Free, no ads, no account<br>
+      <a href="https://github.com/playnido2/playnido-launcher/releases/latest/download/Playnido-win32-x64.zip">Portable .zip</a> ·
+      <a href="https://github.com/playnido2/playnido-launcher/releases/latest">All versions</a></span>
+  </div>
+  <video class="trailer" src="media/Playnido-trailer.webm" poster="img/juegos.jpg" controls preload="none" playsinline></video>
 </section>
 
-<p class="verify">About this app · Admitad verification code: d236</p>
-  <footer>Playnido is not affiliated with, endorsed or sponsored by Nintendo, Sony, Microsoft, Valve or any other company mentioned. All trademarks belong to their owners.</footer>
-</main>
+<section id="features" class="feats">
+  <article>
+    <img src="img/juegos.jpg" alt="Playnido game library" loading="lazy">
+    <div><h2>All your games. One place.</h2>
+    <p>Steam, Epic Games, GOG, the Xbox app, EA, Ubisoft, Battle.net and more, next to your PlayStation and Nintendo Switch games. Filter by store or platform, see what you are playing and what you have beaten. You can also add any game or program yourself.</p></div>
+  </article>
+  <article>
+    <img src="img/consola.jpg" alt="Console section" loading="lazy">
+    <div><h2>Your consoles, on your PC</h2>
+    <p>Play your PS5, Xbox or Switch through a capture card with almost no lag (the capture app comes included), or over Remote Play without one. Same controller, same menu.</p></div>
+  </article>
+  <article>
+    <img src="img/tienda2.jpg" alt="Store price comparison" loading="lazy">
+    <div><h2>Always the best price</h2>
+    <p>Official stores and key shops compared for every game, in your own currency, with the real price you pay.</p></div>
+  </article>
+  <article>
+    <img src="img/progreso.jpg" alt="Hours played and achievements" loading="lazy">
+    <div><h2>Every hour. Every trophy.</h2>
+    <p>Your playtime and achievements from PC, PlayStation, Switch and Xbox, together. And your friends, split by platform.</p></div>
+  </article>
+  <article>
+    <img src="img/apps.jpg" alt="Apps" loading="lazy">
+    <div><h2>Apps, on the controller</h2>
+    <p>YouTube in its TV version, Netflix, Spotify, Discord and Chrome, all usable with the controller, with a cursor on the stick. Make shortcuts to any website in a couple of clicks.</p></div>
+  </article>
+  <article>
+    <img src="img/noticias.jpg" alt="News" loading="lazy">
+    <div><h2>News, built in</h2>
+    <p>Gaming news and the day's headlines from well-known outlets in your language. Pick one to read it on its website.</p></div>
+  </article>
+  <article>
+    <img src="img/pantalla.jpg" alt="Display settings" loading="lazy">
+    <div><h2>Your screen, your way</h2>
+    <p>Change resolution, refresh rate and HDR right from the couch. If the screen goes black, it goes back by itself in 15 seconds.</p></div>
+  </article>
+</section>
+
+<section class="more">
+  <h2>And more</h2>
+  <ul class="grid">
+    <li><b>Quick menu</b> on the controller's center button, inside any game</li>
+    <li><b>Volume mixer</b> per app, and window controls</li>
+    <li><b>Console mode</b>: boots straight into Playnido, hides other windows</li>
+    <li><b>Desktop mode</b>: just a launcher, everything else untouched</li>
+    <li><b>Steam updates</b> tracked, with a sound when they finish</li>
+    <li><b>11 languages</b>, including Chinese, Japanese, Korean and Turkish</li>
+  </ul>
+</section>
+
+<section class="info">
+  <div class="card">
+    <h3>Nintendo Switch friends</h3>
+    <p>Optionally, Playnido can show your Nintendo Switch friends and what they are playing, the same information you see on the console. To do that it uses the <a href="https://github.com/samuelthomas2774/nxapi-znca-api">nxapi-znca-api</a> service. Playnido explains this and asks for your confirmation before you sign in with your Nintendo Account. Details are in the <a href="privacy.html">privacy policy</a>.</p>
+  </div>
+
+  <h2>How it works</h2>
+  <ul>
+    <li>Playnido runs entirely on your PC. There is no Playnido account and no Playnido server.</li>
+    <li>It is free: no ads, no subscriptions, no paid features.</li>
+    <li>Some store links opened from Playnido carry an affiliate code: if you buy, the store may pay Playnido a small commission, at no extra cost to you. You can turn this off in Settings.</li>
+    <li>Accounts you connect (stores, consoles) stay on your PC, and you can disconnect them at any time.</li>
+    <li>Windows may show a SmartScreen warning the first time, because the app is new and not yet widely downloaded. Choose <i>More info → Run anyway</i>.</li>
+  </ul>
+
+  <section class="lang" lang="es">
+    <h2>En español</h2>
+    <p>Playnido es un launcher gratuito para Windows, pensado para usarse desde el sofá con mando. Reúne tus juegos de PC (Steam, Epic Games, GOG, la app de Xbox y otros), tus consolas, tus apps y tus amigos en una sola pantalla, con tus horas y tus logros. <a href="https://github.com/playnido2/playnido-launcher/releases/latest/download/PlaynidoSetup.exe">Descárgalo para Windows</a>.</p>
+    <p>Si quieres, también puede enseñarte a tus amigos de Nintendo Switch y a qué juegan, usando el servicio <a href="https://github.com/samuelthomas2774/nxapi-znca-api">nxapi-znca-api</a>. Antes de iniciar sesión con tu cuenta Nintendo, Playnido te lo explica y te pide que lo confirmes. Todo funciona en tu PC: no hay cuenta ni servidor de Playnido, y es gratis, sin anuncios. Algunos enlaces a tiendas llevan un código de afiliado (se puede apagar en Ajustes).</p>
+  </section>
+
+  <p class="verify">About this app · Admitad verification code: d236</p>
+  <footer>Playnido is not affiliated with, endorsed or sponsored by Nintendo, Sony, Microsoft, Valve or any other company mentioned. All trademarks belong to their owners. Screenshots show game artwork owned by the respective publishers.</footer>
+</section>
 </body>
 </html>
