@@ -63,6 +63,7 @@ footer{margin-top:56px;color:var(--mute);font-size:13px;border-top:1px solid var
 .play:hover span{transform:scale(1.04)}
 .play i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ga);color:#05070b;font:800 20px/1 var(--disp);font-style:normal}
 .tv.on .play,.no-js .play{display:none}
+.play i{background:#fff}.play i svg{width:22px;height:22px;margin-left:3px}
 
 /* glifos del mando (como en la app) */
 .g{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;font:800 .82em/1 var(--disp);color:#05070b;vertical-align:-.35em;margin-right:.35em}
