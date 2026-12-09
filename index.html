@@ -1,111 +1,221 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name='impact-site-verification' value='ca42bb89-a870-4693-88af-b7effe556639'>
-<title>Playnido</title>
+<title>Playnido · Your PC, as a console</title>
 <meta name="description" content="Playnido is a free, console-style game launcher for Windows. All your games, consoles, apps and friends in one place, made for the couch and the controller.">
 <meta property="og:title" content="Playnido: your PC, as a console">
 <meta property="og:description" content="A free, console-style game launcher for Windows. No ads, no account.">
-<meta property="og:image" content="https://playnido2.github.io/playnido/img/juegos.jpg">
+<meta property="og:image" content="https://playnido2.github.io/playnido/img/og-1200.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#06080d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.className = 'js';</script>
 </head>
 <body class="home">
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
 <header class="top">
-  <a class="logo" href="./">Play<b>nido</b></a>
-  <nav><a href="#features">Features</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="https://github.com/playnido2/playnido/issues">Contact</a></nav>
+  <div class="wrap">
+    <a class="logo" href="./">Play<b>nido</b></a>
+    <nav aria-label="Main">
+      <a href="#tour" data-i18n="nTour">Tour</a><a href="#consoles" data-i18n="nCon">Consoles</a><a href="#faq" data-i18n="nFaq">FAQ</a>
+      <div class="langs" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>
+      <a class="mini" href="https://github.com/playnido2/playnido-launcher/releases/latest/download/PlaynidoSetup.exe" data-i18n="dlShort">Download</a>
+    </nav>
+  </div>
 </header>
 
+<main id="main">
 <section class="hero">
-  <div class="glow"></div>
-  <h1>Your PC,<br>as a console.</h1>
-  <p class="lead">A free launcher for Windows, made for the couch and the controller. All your games, your consoles, your apps and your friends, in one full-screen place.</p>
-  <div class="cta">
+  <div class="wrap">
+    <div class="kick" data-i18n="kick">Free for Windows 10 and 11</div>
+    <h1 data-i18n="h1">Your PC,<br><span>as a console.</span></h1>
+    <p class="lead" data-i18n="lead">A free launcher made for the couch and the controller. All your games, your consoles, your apps and your friends, in one full-screen place.</p>
+    <div class="cta">
+      <a class="btn" href="https://github.com/playnido2/playnido-launcher/releases/latest/download/PlaynidoSetup.exe">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1zM5 19a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1z"/></svg>
+        <span data-i18n="dl">Download for Windows</span>
+      </a>
+      <span class="small"><span data-i18n="dlMeta">PlaynidoSetup.exe · 64-bit · No ads, no account</span><br>
+        <a href="https://github.com/playnido2/playnido-launcher/releases/latest/download/Playnido-win32-x64.zip" data-i18n="zip">Portable .zip</a> ·
+        <a href="https://github.com/playnido2/playnido-launcher/releases/latest" data-i18n="all">All versions</a></span>
+    </div>
+    <div class="tv">
+      <video id="trailer" src="media/Playnido-trailer.mp4" poster="media/trailer-poster.webp" controls preload="none" playsinline aria-label="Playnido trailer"></video>
+      <button class="play" type="button" aria-label="Play the trailer"><span><i>A</i><span data-i18n="watch">Watch the trailer</span></span></button>
+    </div>
+  </div>
+</section>
+
+<section class="works" aria-labelledby="worksT">
+  <div class="wrap">
+    <p id="worksT" data-i18n="works">Brings together your games from</p>
+    <ul class="chips">
+      <li>Steam</li><li>Epic Games</li><li>GOG</li><li>Xbox app</li><li>EA app</li><li>Ubisoft Connect</li><li>Battle.net</li><li>Riot Games</li><li>Rockstar Games</li><li>PlayStation</li><li>Nintendo Switch</li>
+    </ul>
+  </div>
+</section>
+
+<section class="blk" id="tour" aria-labelledby="tourT">
+  <div class="wrap">
+    <div class="kick" data-i18n="tourK">A quick tour</div>
+    <h2 id="tourT" data-i18n="tourT">Everything, one button away.</h2>
+    <p class="sub" data-i18n="tourS">Playnido looks and works like a console menu. Move with the stick, press A, and switch sections with the shoulder buttons.</p>
+    <div class="tabbar" role="tablist" aria-label="Sections">
+      <span class="lb" aria-hidden="true">LB</span>
+      <button role="tab" id="t-games" aria-controls="p-games" aria-selected="true" data-i18n="tGames">Games</button>
+      <button role="tab" id="t-console" aria-controls="p-console" aria-selected="false" tabindex="-1" data-i18n="tCon">Consoles</button>
+      <button role="tab" id="t-friends" aria-controls="p-friends" aria-selected="false" tabindex="-1" data-i18n="tFr">Friends</button>
+      <button role="tab" id="t-progress" aria-controls="p-progress" aria-selected="false" tabindex="-1" data-i18n="tPr">Progress</button>
+      <button role="tab" id="t-store" aria-controls="p-store" aria-selected="false" tabindex="-1" data-i18n="tSt">Store</button>
+      <button role="tab" id="t-apps" aria-controls="p-apps" aria-selected="false" tabindex="-1" data-i18n="tAp">Apps</button>
+      <button role="tab" id="t-news" aria-controls="p-news" aria-selected="false" tabindex="-1" data-i18n="tNw">News</button>
+      <button role="tab" id="t-display" aria-controls="p-display" aria-selected="false" tabindex="-1" data-i18n="tDi">Display</button>
+      <span class="lb" aria-hidden="true">RB</span>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-games" aria-labelledby="t-games">
+      <div class="shot"><img src="img/juegos-1600.webp" srcset="img/juegos-800.webp 800w, img/juegos-1600.webp 1600w" sizes="(max-width:900px) 100vw, 700px" alt="Playnido game library" width="1600" height="900" fetchpriority="high"></div>
+      <div><h3 data-i18n="pGamesT">Every game. One place.</h3>
+      <p data-i18n="pGames">Steam, Epic Games, GOG, the Xbox app, EA, Ubisoft, Battle.net and more, next to your PlayStation and Nintendo Switch games. Filter by store or platform, see what you are playing and what you have beaten, and watch each game's trailer. In desktop mode you can also add any game or program yourself.</p></div>
+    </div>
+    <div class="panel" role="tabpanel" id="p-console" aria-labelledby="t-console" hidden>
+      <div class="shot"><img src="img/consola-1600.webp" srcset="img/consola-800.webp 800w, img/consola-1600.webp 1600w" sizes="(max-width:900px) 100vw, 700px" alt="Console section" width="1600" height="900" loading="lazy"></div>
+      <div><h3 data-i18n="pConT">Your consoles, on your PC.</h3>
+      <p data-i18n="pCon">Play your PS5, Xbox Series or Switch 2 through a capture card, or your PS5 and Xbox over Remote Play without one. Same controller, same menu.</p></div>
+    </div>
+    <div class="panel" role="tabpanel" id="p-friends" aria-labelledby="t-friends" hidden>
+      <div class="shot"><img src="img/pn_friend-1600.webp" srcset="img/pn_friend-800.webp 800w, img/pn_friend-1600.webp 1600w" sizes="(max-width:900px) 100vw, 700px" alt="A friend's profile" width="1600" height="900" loading="lazy"></div>
+      <div><h3 data-i18n="pFrT">See who's playing.</h3>
+      <p data-i18n="pFr">Your friends from Steam, PlayStation, Xbox and Switch, split by platform, with what they are playing right now. Playnido friends adds your own friend list with a code, if you want it.</p></div>
+    </div>
+    <div class="panel" role="tabpanel" id="p-progress" aria-labelledby="t-progress" hidden>
+      <div class="shot"><img src="img/progreso-1600.webp" srcset="img/progreso-800.webp 800w, img/progreso-1600.webp 1600w" sizes="(max-width:900px) 100vw, 700px" alt="Hours played and achievements" width="1600" height="900" loading="lazy"></div>
+      <div><h3 data-i18n="pPrT">Every hour. Every trophy.</h3>
+      <p data-i18n="pPr">Your playtime and achievements from PC, PlayStation, Switch and Xbox, together. Playnido also counts your hours itself while you play.</p></div>
+    </div>
+    <div class="panel" role="tabpanel" id="p-store" aria-labelledby="t-store" hidden>
+      <div class="shot"><img src="img/tienda2-1600.webp" srcset="img/tienda2-800.webp 800w, img/tienda2-1600.webp 1600w" sizes="(max-width:900px) 100vw, 700px" alt="Store price comparison" width="1600" height="900" loading="lazy"></div>
+      <div><h3 data-i18n="pStT">Always the best price.</h3>
+      <p data-i18n="pSt">Official stores and key shops compared for every game, in your own currency, with the real price you pay and only keys that work in your country.</p></div>
+    </div>
+    <div class="panel" role="tabpanel" id="p-apps" aria-labelledby="t-apps" hidden>
+      <div class="shot"><img src="img/apps-1600.webp" srcset="img/apps-800.webp 800w, img/apps-1600.webp 1600w" sizes="(max-width:900px) 100vw, 700px" alt="Apps" width="1600" height="900" loading="lazy"></div>
+      <div><h3 data-i18n="pApT">Apps, on the controller.</h3>
+      <p data-i18n="pAp">YouTube in its TV version, Netflix, Spotify, Discord and Chrome, all usable with the controller, with a cursor on the stick. Make shortcuts to any website in a couple of clicks.</p></div>
+    </div>
+    <div class="panel" role="tabpanel" id="p-news" aria-labelledby="t-news" hidden>
+      <div class="shot"><img src="img/noticias-1600.webp" srcset="img/noticias-800.webp 800w, img/noticias-1600.webp 1600w" sizes="(max-width:900px) 100vw, 700px" alt="News" width="1600" height="900" loading="lazy"></div>
+      <div><h3 data-i18n="pNwT">News, built in.</h3>
+      <p data-i18n="pNw">A row for each topic: gaming, world, sport, politics, business, tech, science and culture, from well-known outlets in your language and, where there are some, from your own country.</p></div>
+    </div>
+    <div class="panel" role="tabpanel" id="p-display" aria-labelledby="t-display" hidden>
+      <div class="shot"><img src="img/pantalla-1600.webp" srcset="img/pantalla-800.webp 800w, img/pantalla-1600.webp 1600w" sizes="(max-width:900px) 100vw, 700px" alt="Display settings" width="1600" height="900" loading="lazy"></div>
+      <div><h3 data-i18n="pDiT">Your screen, your way.</h3>
+      <p data-i18n="pDi">Change resolution, refresh rate and HDR right from the couch. If the screen goes black, it goes back by itself in 15 seconds.</p></div>
+    </div>
+    <p class="hint" data-i18n="hint">Tip: use the arrow keys here, like LB and RB in the app.</p>
+  </div>
+</section>
+
+<section class="blk" id="consoles" aria-labelledby="conT">
+  <div class="wrap">
+    <div class="kick" data-i18n="conK">Consoles</div>
+    <h2 id="conT" data-i18n="conT">Your PS5, Xbox or Switch, in a window of your PC.</h2>
+    <p class="sub" data-i18n="conS">Two ways to play your console inside Playnido, with the same controller and the same menu.</p>
+    <div class="two">
+      <div class="box"><span class="tag" data-i18n="capTag">Capture card</span><h3 data-i18n="capT">Almost no lag</h3>
+        <p data-i18n="cap">Connect your PS5, Xbox Series or Switch 2 through a capture card and play it full screen. The capture app, Playnido Capture, comes included.</p></div>
+      <div class="box"><span class="tag" data-i18n="rpTag">Remote Play</span><h3 data-i18n="rpT">No extra hardware</h3>
+        <p data-i18n="rp">No capture card? Stream your PS5 or Xbox Series over your home network. Set it up once and that's it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" aria-labelledby="padT">
+  <div class="wrap">
+    <div class="kick" data-i18n="padK">Made for the controller</div>
+    <h2 id="padT" data-i18n="padT">Put the mouse away.</h2>
+    <p class="sub" data-i18n="padS">Works with Xbox, PlayStation and Switch controllers out of the box. Every screen is made for the controller, with an on-screen keyboard when you need to type.</p>
+    <div class="pad">
+      <div class="box"><h3><span class="g ga" aria-hidden="true">A</span><span data-i18n="p1T">Press to play</span></h3><p data-i18n="p1">Pick a game and press A. Installed games launch straight away; the ones you own but haven't installed are one press away.</p></div>
+      <div class="box"><h3><span class="g gh" aria-hidden="true"></span><span data-i18n="p2T">Tap for the quick menu</span></h3><p data-i18n="p2">Tap the center button in any game for friends, music, volume, Wi-Fi, Bluetooth and more, without leaving it.</p></div>
+      <div class="box"><h3><span class="g gh" aria-hidden="true"></span><span data-i18n="p3T">Hold to come back</span></h3><p data-i18n="p3">Hold the center button to jump back to Playnido, right where you left it, from a game or from your console.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" aria-labelledby="moreT">
+  <div class="wrap">
+    <h2 id="moreT" data-i18n="moreT">And more</h2>
+    <ul class="more">
+      <li><b data-i18n="m1T">Console mode</b><span data-i18n="m1">Starts straight into Playnido and keeps other windows out of the way.</span></li>
+      <li><b data-i18n="m2T">Desktop mode</b><span data-i18n="m2">Just a launcher. Everything else stays as it is.</span></li>
+      <li><b data-i18n="m3T">Volume mixer</b><span data-i18n="m3">Per app, plus window controls, from the quick menu.</span></li>
+      <li><b data-i18n="m4T">Works offline</b><span data-i18n="m4">Your games, consoles and apps keep working without internet.</span></li>
+      <li><b data-i18n="m5T">Your avatar</b><span data-i18n="m5">Draw your own in the avatar maker. It is made in the app, no photos.</span></li>
+      <li><b data-i18n="m6T">Steam updates</b><span data-i18n="m6">Tracked, with a sound when they finish.</span></li>
+      <li><b data-i18n="m7T">11 languages</b><span data-i18n="m7">Including Chinese, Japanese, Korean and Turkish, with prices from your country.</span></li>
+      <li><b data-i18n="m8T">Updates itself</b><span data-i18n="m8">New versions install in about a minute, keeping your accounts and settings.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="blk" id="faq" aria-labelledby="faqT">
+  <div class="wrap faq">
+    <h2 id="faqT" data-i18n="faqT">Questions</h2>
+    <details><summary data-i18n="q1">Does it cost anything?</summary><p data-i18n="a1">No. Playnido is free, with no ads, no subscriptions and no paid features. Some store links carry an affiliate code: if you buy, the store may pay Playnido a small commission, at no extra cost to you. You can turn this off in Settings.</p></details>
+    <details><summary data-i18n="q2">Do I need an account?</summary><p data-i18n="a2">No. Installed games show up on their own. Connecting your store and console accounts is optional and adds the games you own but haven't installed, plus playtime, achievements and friends. They stay on your PC and you can disconnect them at any time.</p></details>
+    <details><summary data-i18n="q3">Windows says "Windows protected your PC"</summary><p data-i18n="a3">Playnido is new and isn't code-signed yet, so Windows SmartScreen may warn you the first time. Choose <i>More info → Run anyway</i>.</p></details>
+    <details><summary data-i18n="q4">What do I need for the console features?</summary><p data-i18n="a4">For capture-card play, just a capture card: the capture app comes included. For Remote Play, a PS5 or Xbox Series on the same network.</p></details>
+    <details><summary data-i18n="q5">Does it work without internet?</summary><p data-i18n="a5">Yes. Your games, your consoles and your installed apps work offline. Things that need the internet, like the store, news or friends, show what they saved last time.</p></details>
+    <details><summary data-i18n="q6">How does it update?</summary><p data-i18n="a6">By itself: when there's a new version, Playnido lets you know and installs it in about a minute. You can also check in Settings › Updates.</p></details>
+  </div>
+</section>
+
+<section class="blk" aria-labelledby="howT">
+  <div class="wrap info">
+    <h2 id="howT" data-i18n="howT">How it works</h2>
+    <ul>
+      <li data-i18n="h1i">Playnido runs on your PC and needs no account. Only the optional Playnido friends and Ideas &amp; problems use the Playnido server (see the <a href="privacy.html">privacy policy</a>).</li>
+      <li data-i18n="h2i">It is free: no ads, no subscriptions, no paid features.</li>
+      <li data-i18n="h3i">Accounts you connect (stores, consoles) stay on your PC, and you can disconnect them at any time.</li>
+      <li data-i18n="h4i">Some store links opened from Playnido carry an affiliate code: if you buy, the store may pay Playnido a small commission, at no extra cost to you. You can turn this off in Settings.</li>
+    </ul>
+    <div class="note">
+      <h3 data-i18n="nsT">Nintendo Switch friends</h3>
+      <p data-i18n="ns">Optionally, Playnido can show your Nintendo Switch friends and what they are playing, the same information you see on the console. To do that it uses the <a href="https://github.com/samuelthomas2774/nxapi-znca-api">nxapi-znca-api</a> service. Playnido explains this and asks for your confirmation before you sign in with your Nintendo Account. Details are in the <a href="privacy.html">privacy policy</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="end" aria-labelledby="endT">
+  <div class="wrap">
+    <h2 id="endT" data-i18n="endT">Pick up the controller.</h2>
     <a class="btn" href="https://github.com/playnido2/playnido-launcher/releases/latest/download/PlaynidoSetup.exe">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>
-      Download for Windows
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1zM5 19a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1z"/></svg>
+      <span data-i18n="dl">Download for Windows</span>
     </a>
-    <span class="small">Windows 10 / 11 · 64-bit · Free, no ads, no account<br>
-      <a href="https://github.com/playnido2/playnido-launcher/releases/latest/download/Playnido-win32-x64.zip">Portable .zip</a> ·
-      <a href="https://github.com/playnido2/playnido-launcher/releases/latest">All versions</a></span>
+    <p class="small" data-i18n="dlFree">Free · Windows 10 / 11 · 64-bit</p>
   </div>
-  <video class="trailer" src="media/Playnido-trailer.webm" poster="img/juegos.jpg" controls preload="none" playsinline></video>
 </section>
+</main>
 
-<section id="features" class="feats">
-  <article>
-    <img src="img/juegos.jpg" alt="Playnido game library" loading="lazy">
-    <div><h2>All your games. One place.</h2>
-    <p>Steam, Epic Games, GOG, the Xbox app, EA, Ubisoft, Battle.net and more, next to your PlayStation and Nintendo Switch games. Search and filter by store or platform, see what you are playing and what you have beaten, and watch each game's trailer, console games included. In desktop mode you can also add any game or program yourself.</p></div>
-  </article>
-  <article>
-    <img src="img/consola.jpg" alt="Console section" loading="lazy">
-    <div><h2>Your consoles, on your PC</h2>
-    <p>Play your PS5, Xbox or Switch through a capture card with almost no lag (the capture app comes included), or your PS5 and Xbox over Remote Play without one. Same controller, same menu.</p></div>
-  </article>
-  <article>
-    <img src="img/tienda2.jpg" alt="Store price comparison" loading="lazy">
-    <div><h2>Always the best price</h2>
-    <p>Official stores and key shops compared for every game, in your own currency, with the real price you pay.</p></div>
-  </article>
-  <article>
-    <img src="img/progreso.jpg" alt="Hours played and achievements" loading="lazy">
-    <div><h2>Every hour. Every trophy.</h2>
-    <p>Your playtime and achievements from PC, PlayStation, Switch and Xbox, together. And your friends, split by platform.</p></div>
-  </article>
-  <article>
-    <img src="img/apps.jpg" alt="Apps" loading="lazy">
-    <div><h2>Apps, on the controller</h2>
-    <p>YouTube in its TV version, Netflix, Spotify, Discord and Chrome, all usable with the controller, with a cursor on the stick. Make shortcuts to any website in a couple of clicks.</p></div>
-  </article>
-  <article>
-    <img src="img/noticias.jpg" alt="News" loading="lazy">
-    <div><h2>News, built in</h2>
-    <p>A row for each topic: gaming, world, sport, politics, business, tech, science and culture, from well-known outlets in your language and, where there are some, from your own country. Move through the stories with your controller and pick one to read it on its website.</p></div>
-  </article>
-  <article>
-    <img src="img/pantalla.jpg" alt="Display settings" loading="lazy">
-    <div><h2>Your screen, your way</h2>
-    <p>Change resolution, refresh rate and HDR right from the couch. If the screen goes black, it goes back by itself in 15 seconds.</p></div>
-  </article>
-</section>
-
-<section class="more">
-  <h2>And more</h2>
-  <ul class="grid">
-    <li><b>Quick menu</b> on the controller's center button, inside any game</li>
-    <li><b>Volume mixer</b> per app, and window controls</li>
-    <li><b>Console mode</b>: boots straight into Playnido, hides other windows</li>
-    <li><b>Desktop mode</b>: just a launcher, everything else untouched</li>
-    <li><b>Steam updates</b> tracked, with a sound when they finish</li>
-    <li><b>11 languages</b>, including Chinese, Japanese, Korean and Turkish</li>
-  </ul>
-</section>
-
-<section class="info">
-  <div class="card">
-    <h3>Nintendo Switch friends</h3>
-    <p>Optionally, Playnido can show your Nintendo Switch friends and what they are playing, the same information you see on the console. To do that it uses the <a href="https://github.com/samuelthomas2774/nxapi-znca-api">nxapi-znca-api</a> service. Playnido explains this and asks for your confirmation before you sign in with your Nintendo Account. Details are in the <a href="privacy.html">privacy policy</a>.</p>
+<footer>
+  <div class="wrap">
+    <nav aria-label="Legal"><a href="privacy.html" data-i18n="fPriv">Privacy</a><a href="terms.html" data-i18n="fTerms">Terms</a><a href="https://github.com/playnido2/playnido/issues" data-i18n="fContact">Contact</a><a href="https://github.com/playnido2/playnido-launcher">GitHub</a></nav>
+    <p data-i18n="fDisc">Playnido is not affiliated with, endorsed or sponsored by Nintendo, Sony, Microsoft, Valve or any other company mentioned. All trademarks belong to their owners. Screenshots show game artwork owned by the respective publishers.</p>
+    <p class="verify">About this app · Admitad verification code: d236</p>
   </div>
-
-  <h2>How it works</h2>
-  <ul>
-    <li>Playnido runs on your PC and needs no account. Only the optional Playnido friends and Ideas &amp; problems use the Playnido server (see the <a href="privacy.html">privacy policy</a>).</li>
-    <li>It is free: no ads, no subscriptions, no paid features.</li>
-    <li>Some store links opened from Playnido carry an affiliate code: if you buy, the store may pay Playnido a small commission, at no extra cost to you. You can turn this off in Settings.</li>
-    <li>Accounts you connect (stores, consoles) stay on your PC, and you can disconnect them at any time.</li>
-    <li>Windows may show a SmartScreen warning the first time, because the app is new and not yet widely downloaded. Choose <i>More info → Run anyway</i>.</li>
-  </ul>
-
-  <section class="lang" lang="es">
-    <h2>En español</h2>
-    <p>Playnido es un launcher gratuito para Windows, pensado para usarse desde el sofá con mando. Reúne tus juegos de PC (Steam, Epic Games, GOG, la app de Xbox y otros), tus consolas, tus apps y tus amigos en una sola pantalla, con tus horas y tus logros. <a href="https://github.com/playnido2/playnido-launcher/releases/latest/download/PlaynidoSetup.exe">Descárgalo para Windows</a>.</p>
-    <p>Si quieres, también puede enseñarte a tus amigos de Nintendo Switch y a qué juegan, usando el servicio <a href="https://github.com/samuelthomas2774/nxapi-znca-api">nxapi-znca-api</a>. Antes de iniciar sesión con tu cuenta Nintendo, Playnido te lo explica y te pide que lo confirmes. Todo funciona en tu PC: no hay cuenta ni servidor de Playnido, y es gratis, sin anuncios. Algunos enlaces a tiendas llevan un código de afiliado (se puede apagar en Ajustes).</p>
-  </section>
-
-  <p class="verify">About this app · Admitad verification code: d236</p>
-  <footer>Playnido is not affiliated with, endorsed or sponsored by Nintendo, Sony, Microsoft, Valve or any other company mentioned. All trademarks belong to their owners. Screenshots show game artwork owned by the respective publishers.</footer>
-</section>
+</footer>
+<script src="site.js" defer></script>
 </body>
 </html>
