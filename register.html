@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Create your profile · Playnido</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>
+  .reg{display:grid;grid-template-columns:240px 1fr;gap:34px;align-items:start;margin-top:26px}
+  .avBox{display:flex;flex-direction:column;gap:12px;align-items:center}
+  .avBig{width:240px;height:240px;border-radius:28px;overflow:hidden;background:var(--panel);box-shadow:0 18px 50px rgba(0,0,0,.45)}
+  .avBig svg,.avPick svg{display:block;width:100%;height:100%}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .sbtn{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:999px;font:600 15px/1 inherit;font-family:inherit;padding:11px 18px;cursor:pointer}
+  .sbtn:hover{border-color:var(--acc)}
+  .sbtn:disabled{opacity:.45;cursor:default}
+  .picks{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:8px 0 22px}
+  .avPick{aspect-ratio:1;border-radius:16px;overflow:hidden;border:2px solid transparent;background:var(--panel);padding:0;cursor:pointer}
+  .avPick:hover,.avPick:focus-visible{border-color:var(--acc2)}
+  label{display:block;font-weight:700;margin:0 0 8px}
+  input[type=text]{width:100%;box-sizing:border-box;background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:14px;font:600 20px/1.2 inherit;font-family:inherit;padding:14px 16px}
+  input[type=text]:focus{outline:3px solid var(--acc2);outline-offset:2px}
+  .btn{border:0;cursor:pointer;margin-top:22px}
+  .btn:disabled{opacity:.5;cursor:default;transform:none}
+  .msg{margin-top:16px;min-height:1.4em}
+  .msg.bad{color:var(--gb)}
+  .done{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:26px 28px;margin-top:26px}
+  .code{font:800 34px/1.1 var(--disp);letter-spacing:.04em;margin:8px 0 14px}
+  @media (max-width:680px){.reg{grid-template-columns:1fr}.avBox{order:-1}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <a class="logo" href="./">Play<b>nido</b></a>
+  <nav><a href="./" data-t="home">Home</a><a href="privacy.html" data-t="privacy">Privacy</a><a href="terms.html" data-t="terms">Terms</a></nav>
+</header>
+
+<h1 data-t="title">Create your Playnido profile</h1>
+<p class="muted" data-t="lead">Pick a name and an avatar. No email or password: your profile is linked to the Playnido on your PC.</p>
+
+<div id="noClaim" class="done" hidden>
+  <p data-t="noclaim">Open this page from Playnido: <b>Create profile</b> → <b>Create on the web</b>. That is how your profile reaches your PC.</p>
+</div>
+
+<form id="form" class="reg" hidden>
+  <div class="avBox">
+    <div class="avBig" id="avBig" aria-label="Avatar"></div>
+    <div class="row">
+      <button type="button" class="sbtn" id="rnd" data-t="random">Another one</button>
+      <button type="button" class="sbtn" id="undo" data-t="undo" disabled>Back</button>
+    </div>
+  </div>
+  <div>
+    <label data-t="pickL">Or pick one of these</label>
+    <div class="picks" id="picks"></div>
+    <label for="name" data-t="nameL">Your name</label>
+    <input type="text" id="name" maxlength="24" autocomplete="nickname" spellcheck="false" required>
+    <p class="muted" data-t="later">Your friends will see this name and avatar. You can change the avatar later in Playnido, piece by piece.</p>
+    <button type="submit" class="btn" id="go" data-t="create">Create profile</button>
+    <p class="msg" id="msg" role="status"></p>
+  </div>
+</form>
+
+<div id="done" class="done" hidden>
+  <p data-t="ready">Your profile is ready. Your friend code:</p>
+  <div class="code" id="code"></div>
+  <p data-t="back">Go back to Playnido: your profile will show up there by itself in a few seconds. You can close this page.</p>
+</div>
+
+<p class="muted" style="margin-top:34px" data-t="priv">What the Playnido server keeps (your name, avatar and friend code) is explained in the <a href="privacy.html#friends">privacy policy</a>. Turning Playnido friends off deletes it at once.</p>
+
+<footer>Playnido is not affiliated with, endorsed or sponsored by Nintendo or any other company mentioned. All trademarks belong to their owners.</footer>
+</main>
+<script src="avatar.js"></script>
+<script>
+(() => {
+  // (Playnido abre esta página con «#c=<código de un solo uso>»; al crear el perfil, el servidor lo guarda con ese código y la app lo recoge)
+  const SERVER = 'https://playnido.playnido2.workers.dev';
+  const ES = /^es\b/i.test(navigator.language || '');
+  const T = {
+    home: 'Inicio', privacy: 'Privacidad', terms: 'Condiciones',
+    title: 'Crea tu perfil de Playnido',
+    lead: 'Elige un nombre y un avatar. Sin correo ni contraseña: tu perfil queda unido al Playnido de tu PC.',
+    noclaim: 'Abre esta página desde Playnido: <b>Crear perfil</b> → <b>Crear en la web</b>. Así es como tu perfil llega a tu PC.',
+    random: 'Otro', undo: 'Atrás', pickL: 'O elige uno de estos', nameL: 'Tu nombre',
+    later: 'Tus amigos verán este nombre y este avatar. El avatar lo puedes cambiar luego en Playnido, pieza a pieza.',
+    create: 'Crear perfil', ready: 'Tu perfil está listo. Tu código de amigo:',
+    back: 'Vuelve a Playnido: tu perfil aparecerá allí solo en unos segundos. Ya puedes cerrar esta página.',
+    priv: 'Lo que guarda el servidor de Playnido (tu nombre, tu avatar y tu código de amigo) se explica en la <a href="privacy.html#friends">política de privacidad</a>. Al desactivar los amigos de Playnido se borra al momento.',
+  };
+  if (ES) {
+    document.documentElement.lang = 'es'; document.title = 'Crea tu perfil · Playnido';
+    document.querySelectorAll('[data-t]').forEach(e => { const v = T[e.dataset.t]; if (v) e.innerHTML = v; });
+  }
+  const say = (es, en) => ES ? es : en;
+  const $ = id => document.getElementById(id);
+
+  const claim = (new URLSearchParams(location.hash.slice(1))).get('c') || '';
+  if (!/^[a-f0-9]{32,64}$/.test(claim)) { $('noClaim').hidden = false; return; }
+  $('form').hidden = false;
+
+  const AV = window.PNAV;
+  let cur = AV.random(); const hist = [];
+  const draw = () => { $('avBig').innerHTML = AV.svg(cur); $('undo').disabled = !hist.length; };
+  const set = o => { hist.push(cur); if (hist.length > 30) hist.shift(); cur = o; draw(); };
+  const picks = () => {
+    const box = $('picks'); box.innerHTML = '';
+    for (let i = 0; i < 8; i++) {
+      const o = AV.random(), b = document.createElement('button');
+      b.type = 'button'; b.className = 'avPick'; b.innerHTML = AV.svg(o); b.setAttribute('aria-label', say('Elegir este avatar', 'Pick this avatar'));
+      b.onclick = () => set(o); box.appendChild(b);
+    }
+  };
+  $('rnd').onclick = () => { set(AV.random()); picks(); };
+  $('undo').onclick = () => { if (hist.length) { cur = hist.pop(); draw(); } };
+  draw(); picks();
+
+  let busy = false;
+  $('form').onsubmit = async ev => {
+    ev.preventDefault(); if (busy) return;
+    const name = $('name').value.trim(), msg = $('msg');
+    msg.className = 'msg';
+    if (!name) { msg.className = 'msg bad'; msg.textContent = say('Escribe un nombre.', 'Type a name.'); $('name').focus(); return; }
+    busy = true; $('go').disabled = true; msg.textContent = say('Creando…', 'Creating…');
+    try {
+      // (text/plain: sin petición previa de CORS; el servidor lee el cuerpo como JSON igual)
+      const opts = { method: 'POST', headers: { 'content-type': 'text/plain;charset=UTF-8' }, body: JSON.stringify({ name, avatar: AV.encode(cur), claim }) };
+      // ¿Deja el servidor leer su respuesta desde aquí? (un GET sin sesión: no crea nada, solo responde «auth»). Si no la deja, el
+      // perfil se crea igual sin leer la respuesta y lo confirma Playnido, que lo recoge con el código de un solo uso
+      const readable = await fetch(SERVER + '/v1/register', { method: 'GET', cache: 'no-store' }).then(() => true, () => false);
+      if (!readable) {
+        await fetch(SERVER + '/v1/register', { ...opts, mode: 'no-cors' });
+        $('form').hidden = true; $('done').hidden = false; $('code').hidden = true;
+        $('done').querySelector('[data-t=ready]').textContent = say('Hecho. Tu código de amigo saldrá en Playnido.', 'Done. Your friend code will show up in Playnido.');
+        return;
+      }
+      const r = await fetch(SERVER + '/v1/register', opts);
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) {
+        const e = j.error || r.status;
+        throw new Error(e === 'rate' ? say('Demasiados intentos desde aquí: prueba dentro de un rato.', 'Too many tries from here: try again in a while.')
+          : e === 'name' ? say('Ese nombre no vale: prueba con otro.', 'That name does not work: try another one.')
+          : say('No se ha podido crear (' + e + '). Prueba otra vez.', 'It could not be created (' + e + '). Try again.'));
+      }
+      $('form').hidden = true; $('done').hidden = false; $('code').textContent = j.code || '';
+    } catch (e) {
+      msg.className = 'msg bad';
+      msg.textContent = e instanceof TypeError ? say('Sin conexión con el servidor de Playnido. Prueba otra vez.', 'Could not reach the Playnido server. Try again.') : e.message;
+      busy = false; $('go').disabled = false;
+    }
+  };
+})();
+</script>
+</body>
+</html>
