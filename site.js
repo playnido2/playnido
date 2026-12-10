@@ -5,7 +5,7 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
   var ES = {
-    skip: 'Saltar al contenido', nTour: 'Recorrido', nCon: 'Consolas', nFaq: 'Preguntas', dlShort: 'Descargar',
+    skip: 'Saltar al contenido', nTour: 'Recorrido', nCon: 'Consolas', nFaq: 'Preguntas', nAcct: 'Tu cuenta', dlShort: 'Descargar',
     kick: 'Gratis para Windows 10 y 11',
     h1: 'Tu PC,<br><span>como una consola.</span>',
     lead: 'Un launcher gratuito hecho para el sofá y el mando. Todos tus juegos, tus consolas, tus apps y tus amigos, en un solo sitio a pantalla completa.',
@@ -70,30 +70,53 @@
     fDisc: 'Playnido no está afiliado, respaldado ni patrocinado por Nintendo, Sony, Microsoft, Valve ni ninguna otra empresa mencionada. Todas las marcas pertenecen a sus dueños. Las capturas muestran portadas de juegos que pertenecen a sus editores.'
   };
   var ATTR = {
-    en: { title: 'Playnido · Your PC, as a console', play: 'Play the trailer', video: 'Playnido trailer', sections: 'Sections', main: 'Main', legal: 'Legal' },
-    es: { title: 'Playnido · Tu PC, como una consola', play: 'Ver el tráiler', video: 'Tráiler de Playnido', sections: 'Secciones', main: 'Principal', legal: 'Legal' }
+    en: { title: 'Playnido · Your PC, as a console', play: 'Play the trailer', video: 'Playnido trailer', sections: 'Sections', main: 'Main', legal: 'Legal', language: 'Language' },
+    es: { title: 'Playnido · Tu PC, como una consola', play: 'Ver el tráiler', video: 'Tráiler de Playnido', sections: 'Secciones', main: 'Principal', legal: 'Legal', language: 'Idioma' }
   };
 
-  // el inglés es lo que ya está en la página
+  // el inglés es lo que ya está en la página; el castellano, aquí arriba; los otros nueve, en l10n/<idioma>.json (solo se descarga el elegido)
   var EN = {};
   $$('[data-i18n]').forEach(function (el) { var k = el.getAttribute('data-i18n'); if (!(k in EN)) EN[k] = el.innerHTML; });
-
-  function setLang(l) {
-    var d = l === 'es' ? ES : EN, a = ATTR[l] || ATTR.en;
-    $$('[data-i18n]').forEach(function (el) { var k = el.getAttribute('data-i18n'); if (d[k] != null) el.innerHTML = d[k]; });
+  var LANGS = [['en', 'English'], ['es', 'Español'], ['de', 'Deutsch'], ['fr', 'Français'], ['it', 'Italiano'], ['pt', 'Português'], ['ru', 'Русский'], ['zh', '中文'], ['ja', '日本語'], ['ko', '한국어'], ['tr', 'Türkçe']];
+  var CODES = LANGS.map(function (x) { return x[0]; }), MORE = {}, cur = 'en';
+  function apply(l, d, a) {
+    $$('[data-i18n]').forEach(function (el) { var k = el.getAttribute('data-i18n'), v = d[k] != null ? d[k] : EN[k]; if (v != null && el.innerHTML !== v) el.innerHTML = v; });
+    a = a || {}; var A = function (k) { return a[k] || ATTR.en[k]; };
     document.documentElement.lang = l;
-    document.title = a.title;
-    var pb = $('.play'); if (pb) pb.setAttribute('aria-label', a.play);
-    var v = $('#trailer'); if (v) v.setAttribute('aria-label', a.video);
-    var tl = $('[role=tablist]'); if (tl) tl.setAttribute('aria-label', a.sections);
-    var mn = $('.top nav'); if (mn) mn.setAttribute('aria-label', a.main);
-    $$('.langs button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === l)); });
-    try { localStorage.setItem('pnLang', l); } catch (e) {}
+    document.title = A('title');
+    var pb = $('.play'); if (pb) pb.setAttribute('aria-label', A('play'));
+    var v = $('#trailer'); if (v) v.setAttribute('aria-label', A('video'));
+    var tl = $('[role=tablist]'); if (tl) tl.setAttribute('aria-label', A('sections'));
+    var mn = $('.top nav'); if (mn) mn.setAttribute('aria-label', A('main'));
+    var lg = $('footer nav'); if (lg) lg.setAttribute('aria-label', A('legal'));
+    var sel = $('#lang'); if (sel) { sel.value = l; sel.setAttribute('aria-label', A('language')); }
   }
-  var saved = null; try { saved = localStorage.getItem('pnLang'); } catch (e) {}
-  var lang = saved || (/^es\b/i.test(navigator.language || '') ? 'es' : 'en');
-  if (lang !== 'en') setLang(lang);
-  $$('.langs button').forEach(function (b) { b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); }); });
+  function setLang(l, save) {
+    if (CODES.indexOf(l) < 0) l = 'en';
+    cur = l;
+    if (save) try { localStorage.setItem('pnLang', l); } catch (e) {}
+    if (l === 'en') return apply('en', EN, ATTR.en);
+    if (l === 'es') return apply('es', ES, ATTR.es);
+    if (MORE[l]) return apply(l, MORE[l].site || {}, MORE[l].attr);
+    fetch('l10n/' + l + '.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) { MORE[l] = j || {}; if (cur === l) apply(l, MORE[l].site || {}, MORE[l].attr); })
+      .catch(function () { if (cur === l) apply('en', EN, ATTR.en); });
+  }
+  // (el idioma: el que elegiste aquí o en tu cuenta; si no, el primero de tu navegador que tengamos; si no, inglés)
+  function detect() {
+    var saved = null; try { saved = localStorage.getItem('pnLang'); } catch (e) {}
+    if (saved && CODES.indexOf(saved) >= 0) return saved;
+    var ls = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
+    for (var i = 0; i < ls.length; i++) { var c = String(ls[i]).slice(0, 2).toLowerCase(); if (CODES.indexOf(c) >= 0) return c; }
+    return 'en';
+  }
+  var sel = $('#lang');
+  if (sel) {
+    sel.innerHTML = LANGS.map(function (x) { return '<option value="' + x[0] + '" lang="' + x[0] + '">' + x[1] + '</option>'; }).join('');
+    sel.addEventListener('change', function () { setLang(sel.value, true); });
+  }
+  var first = detect();
+  if (first !== 'en') setLang(first); else if (sel) sel.value = 'en';
 
   // recorrido: pestañas accesibles (flechas, Inicio, Fin), como LB/RB en la app
   var tabs = $$('[role=tab]');

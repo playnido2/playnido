@@ -4,55 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=cuenta.html#create">
 <title>Create your account · Playnido</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
-<style>
-  .done{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:26px 28px;margin-top:26px}
-  .done ol{margin:10px 0 0;padding-left:22px}
-  .done li{margin:6px 0}
-  .go{margin-top:26px}
-</style>
 </head>
 <body>
 <main>
 <header>
   <a class="logo" href="./">Play<b>nido</b></a>
-  <nav><a href="./" data-t="home">Home</a><a href="privacy.html" data-t="privacy">Privacy</a><a href="terms.html" data-t="terms">Terms</a></nav>
 </header>
-
-<h1 data-t="title">Create your Playnido account in the app</h1>
-<p class="muted" data-t="lead">Playnido accounts are now created in the Playnido app, with your email and a password, or with your Google account.</p>
-<div class="done">
-  <ol>
-    <li data-t="s1">Open Playnido on your PC (if you don't have it yet, download it from the home page).</li>
-    <li data-t="s2">Choose <b>Create profile</b>.</li>
-    <li data-t="s3">Choose <b>Create account</b> or <b>Continue with Google</b>.</li>
-  </ol>
-</div>
-<a class="btn go" href="./" data-t="go">Go to the home page</a>
-<p class="muted" style="margin-top:34px" data-t="priv">What your account stores is explained in the <a href="privacy.html#friends">privacy policy</a>.</p>
-
-<footer>Playnido is not affiliated with, endorsed or sponsored by Nintendo or any other company mentioned. All trademarks belong to their owners.</footer>
+<h1>Create your Playnido account</h1>
+<p class="muted">You can now create your account on this website: <a href="cuenta.html#create">Your account</a>.</p>
+<p class="muted" lang="es">Ahora puedes crear tu cuenta en esta web: <a href="cuenta.html#create">Tu cuenta</a>.</p>
 </main>
-
-<script>
-(() => {
-  // (antes se creaba aquí un perfil solo con un nombre; ahora las cuentas llevan correo y se crean en la app)
-  if (!/^es\b/i.test(navigator.language || '')) return;
-  const T = {
-    home: 'Inicio', privacy: 'Privacidad', terms: 'Condiciones',
-    title: 'Crea tu cuenta de Playnido en la app',
-    lead: 'Las cuentas de Playnido se crean ahora en la app de Playnido, con tu correo y una contraseña, o con tu cuenta de Google.',
-    s1: 'Abre Playnido en tu PC (si aún no lo tienes, descárgalo desde la portada).',
-    s2: 'Elige <b>Crear perfil</b>.',
-    s3: 'Elige <b>Crear cuenta</b> o <b>Continuar con Google</b>.',
-    go: 'Ir a la portada',
-    priv: 'Lo que guarda tu cuenta se explica en la <a href="privacy.html#friends">política de privacidad</a>.'
-  };
-  document.documentElement.lang = 'es'; document.title = 'Crea tu cuenta · Playnido';
-  document.querySelectorAll('[data-t]').forEach(e => { const v = T[e.dataset.t]; if (v) e.innerHTML = v; });
-})();
-</script>
 </body>
 </html>

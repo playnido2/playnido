@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self' https://playnido.playnido2.workers.dev; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Your account · Playnido</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>
+  main.acct{max-width:1120px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px 26px}
+  .auth{max-width:480px;margin:0 auto}
+  .tabs{display:flex;gap:8px;margin:0 0 20px;flex-wrap:wrap}
+  .tabs button{background:transparent;border:1px solid var(--line);color:var(--mute);font:600 15px var(--disp);padding:10px 20px;border-radius:999px;cursor:pointer}
+  .tabs button[aria-selected=true]{background:var(--panel2);color:var(--ink);border-color:var(--acc)}
+  .tabs .n{margin-left:6px;color:var(--acc2)}
+  label.f{display:block;margin:16px 0 6px;font-weight:600;font-size:14px}
+  .in{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:12px;color:var(--ink);font:16px "Segoe UI",system-ui,sans-serif;padding:12px 14px}
+  .in:focus{outline:2px solid var(--acc);border-color:transparent}
+  .help{color:var(--mute);font-size:13px;margin:6px 0 0}
+  .chk{display:flex;gap:10px;align-items:flex-start;margin:16px 0 0;font-size:14px;color:var(--mute);cursor:pointer}
+  .chk input{margin-top:4px;accent-color:var(--acc)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:22px}
+  .b1,.b2{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;font:700 16px var(--disp);padding:12px 24px;cursor:pointer;text-decoration:none}
+  .b1{background:var(--acc);color:#06080d;border:0}
+  .b2{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+  .b1[disabled],.b2[disabled]{opacity:.5;cursor:default}
+  .sm{font-size:14px;padding:8px 16px}
+  .msg{margin:14px 0 0;color:#ffb4b4;font-size:14px}
+  .msg.ok{color:var(--ga)}
+  .or{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:13px;margin:22px 0}
+  .or:before,.or:after{content:"";flex:1;border-top:1px solid var(--line)}
+  .gcode{font:800 36px var(--disp);letter-spacing:.14em;text-align:center;margin:12px 0;user-select:all}
+  .spin{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:sp 1s linear infinite;vertical-align:-2px;margin-right:8px}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .me{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:26px}
+  .me .av{width:88px;height:88px;border-radius:50%;background:var(--panel2);flex:none}
+  .me h1{margin:0;font:800 32px/1.1 var(--disp)}
+  .me .code{font:700 15px var(--disp);color:var(--acc2);margin-top:6px}
+  .me .grow{flex:1;min-width:200px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-bottom:26px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+  .stat b{display:block;font:800 28px/1.2 var(--disp)}
+  .stat span{color:var(--mute);font-size:14px;display:block}
+  .stat small{color:var(--mute);font-size:13px;opacity:.8}
+  h2.sec{font:700 20px var(--disp);margin:30px 0 14px}
+  .plats .pl{display:grid;grid-template-columns:110px 1fr 70px;gap:12px;align-items:center;margin:8px 0;font-size:14px}
+  .bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--acc);border-radius:8px}
+  .games{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+  .game{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .game .cov{aspect-ratio:16/9;width:100%;object-fit:cover;background:var(--panel2);display:block}
+  .game .nocov{aspect-ratio:16/9;background:linear-gradient(135deg,var(--panel2),#1d2638);display:grid;place-items:center;color:var(--mute);font:700 28px var(--disp)}
+  .game .gi{padding:10px 12px 12px;display:flex;flex-direction:column;gap:5px;flex:1}
+  .game b{font-size:14px;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .game small{color:var(--mute);font-size:12px}
+  .tro{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mute)}
+  .tro i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}
+  .tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+  .tools .in{width:auto;flex:1;min-width:180px}
+  .pchips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .pchips button{background:var(--panel);border:1px solid var(--line);color:var(--mute);border-radius:999px;padding:6px 14px;font:600 13px inherit;cursor:pointer}
+  .pchips button[aria-pressed=true]{color:var(--ink);border-color:var(--acc)}
+  .frs{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .fr{display:flex;gap:14px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);width:100%;background:none;border-left:0;border-right:0;border-top:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+  .frs>:last-child{border-bottom:0}
+  .fr .av{width:52px;height:52px;border-radius:50%;background:var(--panel2);flex:none}
+  .fr .who{flex:1;min-width:0}
+  .fr .who b{display:block;font-size:16px}
+  .fr .who small{color:var(--mute);font-size:13px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .fr .side{color:var(--mute);font-size:13px;text-align:right}
+  .dot{width:10px;height:10px;border-radius:50%;background:#4b5566;display:inline-block;margin-right:6px;vertical-align:0}
+  .dot.don{background:var(--ga)} .dot.dnow{background:var(--acc)}
+  .frd{padding:6px 18px 18px;border-bottom:1px solid var(--line);background:var(--bg2)}
+  .req{display:flex;gap:12px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line)}
+  .req .who{flex:1}
+  .empty{color:var(--mute);padding:20px 0}
+  .note{color:var(--mute);font-size:14px;margin-top:22px}
+  .morebtn{margin:18px auto 0;display:flex}
+  .tip{color:var(--mute);font-size:14px;margin:18px 0 0}
+  [hidden]{display:none!important}
+  @media (max-width:560px){.plats .pl{grid-template-columns:80px 1fr 56px}.me h1{font-size:26px}}
+</style>
+</head>
+<body>
+<main class="acct">
+<header>
+  <a class="logo" href="./">Play<b>nido</b></a>
+  <nav><a href="./" data-k="navHome">Home</a><a href="cuenta.html" aria-current="page" data-k="navAcct">Your account</a><a href="privacy.html" data-k="navPriv">Privacy</a><a href="terms.html" data-k="navTerms">Terms</a>
+    <select class="langSel" id="lang" aria-label="Language"></select></nav>
+</header>
+<div id="app" aria-live="polite"><p class="muted"><span class="spin"></span></p></div>
+<noscript><p>This page needs JavaScript.</p></noscript>
+</main>
+<script src="avatar.js"></script>
+<script src="cuenta.js"></script>
+</body>
+</html>
