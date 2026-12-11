@@ -66,11 +66,11 @@
 "nsT": "Nintendo Switch arkadaşları",
 "ns": "İstersen Playnido, Nintendo Switch arkadaşlarını ve ne oynadıklarını gösterebilir; konsolda gördüğünle aynı bilgiler. Bunun için <a href='https://github.com/samuelthomas2774/nxapi-znca-api'>nxapi-znca-api</a> hizmetini kullanır. Nintendo Hesabınla giriş yapmadan önce Playnido bunu açıklar ve onayını ister. Ayrıntılar <a href='privacy.html'>gizlilik politikasında</a>.",
 "endT": "Kumandayı eline al.", "dlFree": "Ücretsiz · Windows 10 / 11 · 64 bit",
-"fPriv": "Gizlilik", "fTerms": "Koşullar", "fContact": "İletişim",
+"fPriv": "Gizlilik", "fTerms": "Koşullar", "fContact": "İletişim", "fLegal": "Yasal bilgiler",
 "fDisc": "Playnido; Nintendo, Sony, Microsoft, Valve veya adı geçen başka herhangi bir şirketle bağlantılı değildir, bu şirketler tarafından onaylanmamış veya desteklenmemiştir. Tüm ticari markalar sahiplerine aittir. Ekran görüntülerinde ilgili yayıncılara ait oyun görselleri yer alır."
 },
 "acct": {
-"title": "Hesabın · Playnido", "language": "Dil", "navHome": "Ana sayfa", "navAcct": "Hesabın", "navPriv": "Gizlilik", "navTerms": "Koşullar",
+"title": "Hesabın · Playnido", "language": "Dil", "navHome": "Ana sayfa", "navAcct": "Hesabın", "navPriv": "Gizlilik", "navTerms": "Koşullar", "navLegal": "Yasal bilgiler",
 "signIn": "Giriş yap", "create": "Hesap oluştur", "email": "E-posta", "password": "Şifre", "user": "Kullanıcı adı",
 "userHelp": "Arkadaşlarının gördüğü ad. 3 ila 16 harf veya rakam (. _ - da olur). Sonradan değiştirilemez.",
 "pwHelp": "En az 8 karakter. Şifren bu tarayıcıdan hiç çıkmaz: yalnızca ondan üretilen bir anahtar gönderilir.",

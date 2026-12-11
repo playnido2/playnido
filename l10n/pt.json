@@ -66,11 +66,11 @@
 "nsT": "Amigos do Nintendo Switch",
 "ns": "Se você quiser, o Playnido pode mostrar seus amigos do Nintendo Switch e o que estão jogando, as mesmas informações que você vê no console. Para isso, ele usa o serviço <a href='https://github.com/samuelthomas2774/nxapi-znca-api'>nxapi-znca-api</a>. O Playnido explica isso e pede sua confirmação antes de você entrar com sua Conta Nintendo. Os detalhes estão na <a href='privacy.html'>política de privacidade</a>.",
 "endT": "Pegue o controle.", "dlFree": "Grátis · Windows 10 / 11 · 64 bits",
-"fPriv": "Privacidade", "fTerms": "Termos", "fContact": "Contato",
+"fPriv": "Privacidade", "fTerms": "Termos", "fContact": "Contato", "fLegal": "Aviso legal",
 "fDisc": "O Playnido não é afiliado, endossado nem patrocinado pela Nintendo, Sony, Microsoft, Valve ou qualquer outra empresa mencionada. Todas as marcas pertencem aos seus donos. As capturas mostram artes de jogos que pertencem às respectivas editoras."
 },
 "acct": {
-"title": "Sua conta · Playnido", "language": "Idioma", "navHome": "Início", "navAcct": "Sua conta", "navPriv": "Privacidade", "navTerms": "Termos",
+"title": "Sua conta · Playnido", "language": "Idioma", "navHome": "Início", "navAcct": "Sua conta", "navPriv": "Privacidade", "navTerms": "Termos", "navLegal": "Aviso legal",
 "signIn": "Entrar", "create": "Criar conta", "email": "E-mail", "password": "Senha", "user": "Usuário",
 "userHelp": "É o que seus amigos veem. De 3 a 16 letras ou números (também valem . _ -). Não pode ser mudado depois.",
 "pwHelp": "Pelo menos 8 caracteres. Ela nunca sai deste navegador: só é enviada uma chave feita a partir dela.",

@@ -66,11 +66,11 @@
 "nsT": "Amis Nintendo Switch",
 "ns": "Si vous le souhaitez, Playnido peut vous montrer vos amis Nintendo Switch et ce à quoi ils jouent, les mêmes informations que sur la console. Pour cela, il utilise le service <a href='https://github.com/samuelthomas2774/nxapi-znca-api'>nxapi-znca-api</a>. Playnido vous l'explique et vous demande de confirmer avant que vous vous connectiez avec votre compte Nintendo. Les détails sont dans la <a href='privacy.html'>politique de confidentialité</a>.",
 "endT": "Prenez la manette.", "dlFree": "Gratuit · Windows 10 / 11 · 64 bits",
-"fPriv": "Confidentialité", "fTerms": "Conditions", "fContact": "Contact",
+"fPriv": "Confidentialité", "fTerms": "Conditions", "fContact": "Contact", "fLegal": "Mentions légales",
 "fDisc": "Playnido n'est ni affilié à Nintendo, Sony, Microsoft, Valve ou toute autre entreprise mentionnée, ni approuvé ou sponsorisé par elles. Toutes les marques appartiennent à leurs propriétaires. Les captures montrent des illustrations de jeux appartenant à leurs éditeurs respectifs."
 },
 "acct": {
-"title": "Votre compte · Playnido", "language": "Langue", "navHome": "Accueil", "navAcct": "Votre compte", "navPriv": "Confidentialité", "navTerms": "Conditions",
+"title": "Votre compte · Playnido", "language": "Langue", "navHome": "Accueil", "navAcct": "Votre compte", "navPriv": "Confidentialité", "navTerms": "Conditions", "navLegal": "Mentions légales",
 "signIn": "Se connecter", "create": "Créer un compte", "email": "E-mail", "password": "Mot de passe", "user": "Nom d'utilisateur",
 "userHelp": "Ce que voient vos amis. De 3 à 16 lettres ou chiffres (. _ - aussi). Il ne pourra pas être changé.",
 "pwHelp": "Au moins 8 caractères. Il ne quitte jamais ce navigateur : seule une clé créée à partir de lui est envoyée.",

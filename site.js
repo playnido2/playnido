@@ -71,7 +71,7 @@
     nsT: 'Amigos de Nintendo Switch',
     ns: 'Si quieres, Playnido puede enseñarte tus amigos de Nintendo Switch y a qué juegan, lo mismo que ves en la consola. Para eso usa el servicio <a href="https://github.com/samuelthomas2774/nxapi-znca-api">nxapi-znca-api</a>. Playnido te lo explica y te pide confirmación antes de que inicies sesión con tu cuenta Nintendo. Los detalles están en la <a href="privacy.html">política de privacidad</a>.',
     endT: 'Toma el mando.', dlFree: 'Gratis · Windows 10 / 11 · 64 bits',
-    fPriv: 'Privacidad', fTerms: 'Condiciones', fContact: 'Contacto',
+    fPriv: 'Privacidad', fTerms: 'Condiciones', fLegal: 'Aviso legal', fContact: 'Contacto',
     fDisc: 'Playnido no está afiliado, respaldado ni patrocinado por Nintendo, Sony, Microsoft, Valve ni ninguna otra empresa mencionada. Todas las marcas pertenecen a sus dueños. Las capturas muestran portadas de juegos que pertenecen a sus editores.'
   };
   var ATTR = {

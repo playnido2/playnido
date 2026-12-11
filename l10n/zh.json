@@ -66,11 +66,11 @@
 "nsT": "Nintendo Switch 好友",
 "ns": "如果你愿意，Playnido 可以显示你的 Nintendo Switch 好友以及他们在玩什么，和你在主机上看到的信息一样。为此它会使用 <a href='https://github.com/samuelthomas2774/nxapi-znca-api'>nxapi-znca-api</a> 服务。在你登录 Nintendo 账号之前，Playnido 会向你说明并请你确认。详情请见<a href='privacy.html'>隐私政策</a>。",
 "endT": "拿起手柄吧。", "dlFree": "免费 · Windows 10 / 11 · 64 位",
-"fPriv": "隐私", "fTerms": "条款", "fContact": "联系",
+"fPriv": "隐私", "fTerms": "条款", "fContact": "联系", "fLegal": "法律声明",
 "fDisc": "Playnido 与任天堂、索尼、微软、Valve 或文中提及的任何其他公司均无关联，也未获得其认可或赞助。所有商标均归其各自所有者所有。截图中的游戏美术作品归各自发行商所有。"
 },
 "acct": {
-"title": "你的账号 · Playnido", "language": "语言", "navHome": "首页", "navAcct": "你的账号", "navPriv": "隐私", "navTerms": "条款",
+"title": "你的账号 · Playnido", "language": "语言", "navHome": "首页", "navAcct": "你的账号", "navPriv": "隐私", "navTerms": "条款", "navLegal": "法律声明",
 "signIn": "登录", "create": "创建账号", "email": "电子邮箱", "password": "密码", "user": "用户名",
 "userHelp": "这是好友会看到的名字。3 到 16 个字母或数字（也可以用 . _ -）。以后无法更改。",
 "pwHelp": "至少 8 个字符。密码不会离开这个浏览器：只会发送由它生成的一个密钥。",

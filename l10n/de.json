@@ -66,11 +66,11 @@
 "nsT": "Nintendo-Switch-Freunde",
 "ns": "Wenn du möchtest, kann Playnido dir deine Nintendo-Switch-Freunde zeigen und was sie spielen, dieselben Infos wie auf der Konsole. Dafür nutzt es den Dienst <a href='https://github.com/samuelthomas2774/nxapi-znca-api'>nxapi-znca-api</a>. Playnido erklärt dir das und bittet um deine Bestätigung, bevor du dich mit deinem Nintendo-Account anmeldest. Details stehen in der <a href='privacy.html'>Datenschutzerklärung</a>.",
 "endT": "Schnapp dir den Controller.", "dlFree": "Kostenlos · Windows 10 / 11 · 64 Bit",
-"fPriv": "Datenschutz", "fTerms": "Nutzungsbedingungen", "fContact": "Kontakt",
+"fPriv": "Datenschutz", "fTerms": "Nutzungsbedingungen", "fContact": "Kontakt", "fLegal": "Impressum",
 "fDisc": "Playnido ist nicht mit Nintendo, Sony, Microsoft, Valve oder einem anderen genannten Unternehmen verbunden und wird von ihnen weder unterstützt noch gesponsert. Alle Marken gehören ihren Inhabern. Die Screenshots zeigen Spielegrafiken, die den jeweiligen Publishern gehören."
 },
 "acct": {
-"title": "Dein Konto · Playnido", "language": "Sprache", "navHome": "Startseite", "navAcct": "Dein Konto", "navPriv": "Datenschutz", "navTerms": "Nutzungsbedingungen",
+"title": "Dein Konto · Playnido", "language": "Sprache", "navHome": "Startseite", "navAcct": "Dein Konto", "navPriv": "Datenschutz", "navTerms": "Nutzungsbedingungen", "navLegal": "Impressum",
 "signIn": "Anmelden", "create": "Konto erstellen", "email": "E-Mail", "password": "Passwort", "user": "Benutzername",
 "userHelp": "Das sehen deine Freunde. 3 bis 16 Buchstaben oder Zahlen (auch . _ -). Er kann später nicht geändert werden.",
 "pwHelp": "Mindestens 8 Zeichen. Es verlässt diesen Browser nie: Gesendet wird nur ein daraus erzeugter Schlüssel.",

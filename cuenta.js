@@ -7,7 +7,7 @@
   var API = /^(127\.0\.0\.1|localhost)$/.test(location.hostname) ? 'http://127.0.0.1:8789' : 'https://playnido.playnido2.workers.dev';
   var LANGS = [['en', 'English'], ['es', 'Español'], ['de', 'Deutsch'], ['fr', 'Français'], ['it', 'Italiano'], ['pt', 'Português'], ['ru', 'Русский'], ['zh', '中文'], ['ja', '日本語'], ['ko', '한국어'], ['tr', 'Türkçe']];
   var EN = {
-    title: 'Your account · Playnido', language: 'Language', navHome: 'Home', navAcct: 'Your account', navPriv: 'Privacy', navTerms: 'Terms',
+    title: 'Your account · Playnido', language: 'Language', navHome: 'Home', navAcct: 'Your account', navPriv: 'Privacy', navTerms: 'Terms', navLegal: 'Legal notice',
     signIn: 'Sign in', create: 'Create account', email: 'Email', password: 'Password', user: 'Username',
     userHelp: 'What your friends see. 3 to 16 letters or numbers (also . _ -). It can\'t be changed later.',
     pwHelp: 'At least 8 characters. It never leaves this browser: only a key made from it is sent.',
@@ -45,7 +45,7 @@
     e_code: 'Write their friend code (PN-1234-5678) or their username.', e_auth: 'Your session has expired. Sign in again.', e_generic: 'Something went wrong. Try again.'
   };
   var ES = {
-    title: 'Tu cuenta · Playnido', language: 'Idioma', navHome: 'Inicio', navAcct: 'Tu cuenta', navPriv: 'Privacidad', navTerms: 'Condiciones',
+    title: 'Tu cuenta · Playnido', language: 'Idioma', navHome: 'Inicio', navAcct: 'Tu cuenta', navPriv: 'Privacidad', navTerms: 'Condiciones', navLegal: 'Aviso legal',
     signIn: 'Entrar', create: 'Crear cuenta', email: 'Correo electrónico', password: 'Contraseña', user: 'Usuario',
     userHelp: 'Lo que ven tus amigos. De 3 a 16 letras o números (también valen . _ -). Luego no se puede cambiar.',
     pwHelp: 'Al menos 8 caracteres. No sale de este navegador: solo se envía una clave hecha con ella.',

@@ -66,11 +66,11 @@
 "nsT": "Nintendo Switch 친구",
 "ns": "원하면 Playnido에서 Nintendo Switch 친구와 친구가 하고 있는 게임을 볼 수 있어요. 본체에서 보는 것과 같은 정보예요. 이를 위해 <a href='https://github.com/samuelthomas2774/nxapi-znca-api'>nxapi-znca-api</a> 서비스를 써요. 닌텐도 어카운트로 로그인하기 전에 Playnido가 설명하고 확인을 받아요. 자세한 내용은 <a href='privacy.html'>개인정보 처리방침</a>에 있어요.",
 "endT": "컨트롤러를 잡으세요.", "dlFree": "무료 · Windows 10 / 11 · 64비트",
-"fPriv": "개인정보", "fTerms": "약관", "fContact": "문의",
+"fPriv": "개인정보", "fTerms": "약관", "fContact": "문의", "fLegal": "법적 고지",
 "fDisc": "Playnido는 닌텐도, 소니, 마이크로소프트, Valve 및 언급된 다른 어떤 회사와도 제휴 관계가 아니며, 그 승인이나 후원을 받지 않았어요. 모든 상표는 각 소유자의 것이에요. 스크린샷에는 각 퍼블리셔가 소유한 게임 아트워크가 나와요."
 },
 "acct": {
-"title": "내 계정 · Playnido", "language": "언어", "navHome": "홈", "navAcct": "내 계정", "navPriv": "개인정보", "navTerms": "약관",
+"title": "내 계정 · Playnido", "language": "언어", "navHome": "홈", "navAcct": "내 계정", "navPriv": "개인정보", "navTerms": "약관", "navLegal": "법적 고지",
 "signIn": "로그인", "create": "계정 만들기", "email": "이메일", "password": "비밀번호", "user": "사용자 이름",
 "userHelp": "친구들에게 보이는 이름이에요. 영문자나 숫자 3~16자(. _ - 도 가능). 나중에 바꿀 수 없어요.",
 "pwHelp": "8자 이상. 비밀번호는 이 브라우저 밖으로 나가지 않아요. 비밀번호로 만든 키만 전송돼요.",
