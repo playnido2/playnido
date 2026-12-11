@@ -1,0 +1,22 @@
+{
+  "name": "Playnido",
+  "short_name": "Playnido",
+  "description": "A free, console-style game launcher for Windows.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#06080d",
+  "theme_color": "#06080d",
+  "icons": [
+    {
+      "src": "img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

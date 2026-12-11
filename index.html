@@ -6,15 +6,29 @@
 <meta name='impact-site-verification' value='ca42bb89-a870-4693-88af-b7effe556639'>
 <title>Playnido · Your PC, as a console</title>
 <meta name="description" content="Playnido is a free, console-style game launcher for Windows. All your games, consoles, apps and friends in one place, made for the couch and the controller.">
-<meta property="og:title" content="Playnido: your PC, as a console">
-<meta property="og:description" content="A free, console-style game launcher for Windows. No ads, no account.">
-<meta property="og:image" content="https://playnido2.github.io/playnido/img/og-1200.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="675">
-<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://playnido2.github.io/playnido/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Playnido">
+<meta property="og:url" content="https://playnido2.github.io/playnido/">
+<meta property="og:title" content="Playnido: your PC, as a console">
+<meta property="og:description" content="A free, console-style game launcher for Windows: all your games and consoles in one place, made for the controller. No ads, no account needed.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:image" content="https://playnido2.github.io/playnido/img/og-1200x630.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Playnido logo, a nest full of consoles, with the text: Your PC, as a console. Free for Windows 10 and 11.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Playnido: your PC, as a console">
+<meta name="twitter:description" content="A free, console-style game launcher for Windows, made for the couch and the controller.">
+<meta name="twitter:image" content="https://playnido2.github.io/playnido/img/og-1200x630.jpg">
+<meta name="twitter:image:alt" content="Playnido logo, a nest full of consoles, with the text: Your PC, as a console.">
 <meta name="theme-color" content="#06080d">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/icon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.className = 'js';</script>
@@ -134,7 +148,7 @@
     <div class="panel">
       <div class="shot"><img src="img/fps-1600.webp" srcset="img/fps-800.webp 800w, img/fps-1600.webp 1600w" sizes="(max-width:900px) 100vw, 700px" alt="Target FPS for a game" width="1600" height="900" loading="lazy"></div>
       <div><h3 data-i18n="fpsH">Upscaling and frame generation, picked for you.</h3>
-      <p data-i18n="fpsP">DLSS, FSR or XeSS when the game has them, and frame generation with DLSS, FSR, XeSS or NVIDIA Smooth Motion. If a DirectX 12 game has none, OptiScaler adds it. Competitive games never get frame generation, and you can turn it off for any game.</p></div>
+      <p data-i18n="fpsP">DLSS, FSR or XeSS when the game has them, and frame generation with DLSS, FSR, XeSS, NVIDIA Smooth Motion or AMD Fluid Motion Frames. If a game lacks them, OptiScaler can add upscaling, and frame generation in DirectX 12 games. Playnido also caps the frame rate, adjusts the graphics settings of supported games and fine-tunes them after each session. Competitive games never get frame generation, and you can turn it off for any game.</p></div>
     </div>
   </div>
 </section>
@@ -190,7 +204,7 @@
     <details><summary data-i18n="q3">Windows says "Windows protected your PC"</summary><p data-i18n="a3">Playnido is new and isn't code-signed yet, so Windows SmartScreen may warn you the first time. Choose <i>More info → Run anyway</i>.</p></details>
     <details><summary data-i18n="q4">What do I need for the console features?</summary><p data-i18n="a4">For capture-card play, just a capture card: the capture app comes included. For Remote Play, a PS5 or Xbox Series on the same network.</p></details>
     <details><summary data-i18n="q5">Does it work without internet?</summary><p data-i18n="a5">Yes. Your games, your consoles and your installed apps work offline. Things that need the internet, like the store, news or friends, show what they saved last time.</p></details>
-    <details><summary data-i18n="q6">How does it update?</summary><p data-i18n="a6">By itself: when there's a new version, Playnido lets you know and installs it in about a minute. You can also check in Settings › Updates.</p></details>
+    <details><summary data-i18n="q6">How does it update?</summary><p data-i18n="a6">By itself: when there's a new version, Playnido lets you know and installs it in about a minute. You can also check in Settings › Check for updates.</p></details>
   </div>
 </section>
 
@@ -198,7 +212,7 @@
   <div class="wrap info">
     <h2 id="howT" data-i18n="howT">How it works</h2>
     <ul>
-      <li data-i18n="h1i">Playnido runs on your PC and needs no account. Only the optional Playnido friends and Ideas &amp; problems use the Playnido server (see the <a href="privacy.html">privacy policy</a>).</li>
+      <li data-i18n="h1i">Playnido runs on your PC and needs no account. The Playnido server is only used by the optional Playnido account and friends, by Ideas &amp; problems, and to look up key prices for a game, for which the app sends just the game and your country (see the <a href="privacy.html">privacy policy</a>).</li>
       <li data-i18n="h2i">It is free: no ads, no subscriptions, no paid features.</li>
       <li data-i18n="h3i">Accounts you connect (stores, consoles) stay on your PC, and you can disconnect them at any time.</li>
       <li data-i18n="h4i">Some store links opened from Playnido carry an affiliate code: if you buy, the store may pay Playnido a small commission, at no extra cost to you. You can turn this off in Settings.</li>
