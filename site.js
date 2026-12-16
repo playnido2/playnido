@@ -7,12 +7,12 @@
   var ES = {
     skip: 'Saltar al contenido', nTour: 'Recorrido', nCon: 'Consolas', nFaq: 'Preguntas', nAcct: 'Tu cuenta', dlShort: 'Descargar',
     kick: 'Gratis para Windows 10 y 11',
-    h1: 'Tu PC,<br><span>como una consola.</span>',
-    lead: 'Un launcher gratuito hecho para el sofá y el mando. Todos tus juegos, tus consolas, tus apps y tus amigos, en un solo sitio a pantalla completa.',
+    h1: 'Tu PC.<br><span>Tu consola.</span>',
+    lead: 'Coge el mando. Abre tus juegos de PC, cambia a la consola o únete a tus amigos desde el sofá.',
     dl: 'Descargar para Windows', dlMeta: 'PlaynidoSetup.exe · 64 bits · Sin anuncios ni cuenta', zip: '.zip portátil', all: 'Todas las versiones',
     watch: 'Ver el tráiler', works: 'Reúne tus juegos de',
-    tourK: 'Un vistazo rápido', tourT: 'Todo, a un botón.',
-    tourS: 'Playnido se ve y se usa como el menú de una consola. Muévete con el stick, pulsa A y cambia de sección con los gatillos superiores.',
+    tourK: 'Un vistazo rápido', tourT: 'Toma el mando.',
+    tourS: 'Explora el launcher con las pestañas o las flechas. Las capturas muestran una biblioteca de ejemplo.',
     tGames: 'Juegos', tCon: 'Consolas', tFr: 'Amigos', tPr: 'Progreso', tSt: 'Tienda', tAp: 'Apps', tNw: 'Noticias', tDi: 'Pantalla',
     pGamesT: 'Todos tus juegos. En un sitio.',
     pGames: 'Steam, Epic Games, GOG, la app de Xbox, EA, Ubisoft, Battle.net y más, junto a tus juegos de PlayStation y Nintendo Switch. Filtra por tienda o plataforma, mira a qué estás jugando y qué te has pasado, y ve el tráiler de cada juego. En modo escritorio también puedes añadir tú cualquier juego o programa.',
@@ -31,10 +31,10 @@
     pDiT: 'Tu pantalla, a tu manera.',
     pDi: 'Cambia la resolución, la frecuencia y el HDR desde el sofá. Si la pantalla se queda en negro, vuelve sola en 15 segundos.',
     hint: 'Truco: aquí usa las flechas del teclado, como LB y RB en la app.',
-    conK: 'Consolas', conT: 'Tu PS5, Xbox o Switch, en una ventana de tu PC.',
+    conK: 'Consolas', conT: 'Tu consola en el PC.',
     conS: 'Dos formas de jugar a tu consola dentro de Playnido, con el mismo mando y el mismo menú.',
-    capTag: 'Capturadora', capT: 'Casi sin retraso',
-    cap: 'Conecta tu PS5, Xbox Series o Switch 2 con una capturadora y juega a pantalla completa. La app de captura, Playnido Capture, viene incluida.',
+    capTag: 'Capturadora', capT: 'Juega por HDMI',
+    cap: 'Conecta tu PS5, Xbox Series, Switch o Switch 2 con una capturadora y juega a pantalla completa. La app de captura, Playnido Capture, viene incluida.',
     rpTag: 'Remote Play', rpT: 'Sin aparatos extra',
     rp: '¿No tienes capturadora? Juega a tu PS5 o Xbox Series por la red de tu casa. Se configura una vez y listo.',
     padK: 'Hecho para el mando', padT: 'Guarda el ratón.',
@@ -43,10 +43,10 @@
     p2T: 'Toca para el menú rápido', p2: 'Toca el botón central en cualquier juego para ver amigos, música, volumen, wifi, Bluetooth y más, sin salir de él.',
     p3T: 'Mantén para volver', p3: 'Mantén el botón central para volver a Playnido, donde lo dejaste, desde un juego o desde tu consola.',
     fpsK: 'FPS objetivo',
-    fpsT: 'Elige tus FPS. Playnido hace el resto.',
-    fpsS: 'Elige los FPS que quieres, como 120 FPS en una tele de 120 Hz, y Playnido prepara cada juego de PC para tu gráfica.',
-    fpsH: 'Escalado y generación de fotogramas, elegidos para ti.',
-    fpsP: 'DLSS, FSR o XeSS cuando el juego los trae, y generación de fotogramas con DLSS, FSR, XeSS, NVIDIA Smooth Motion o AMD Fluid Motion Frames. Si un juego no los trae, OptiScaler puede añadir el reescalado y, en los juegos DirectX 12, la generación de fotogramas. Playnido también limita los FPS, ajusta los gráficos de los juegos compatibles y los afina tras cada partida. Los juegos competitivos nunca llevan generación de fotogramas, y puedes quitarla en cualquier juego.',
+    fpsT: 'Un solo objetivo de FPS.',
+    fpsS: 'Elige los FPS que quieres. Playnido adapta los ajustes que reconoce en cada juego a tu gráfica.',
+    fpsH: 'Comprueba qué ha cambiado.',
+    fpsP: 'En juegos compatibles, Playnido elige un reescalador disponible, como DLSS, FSR o XeSS, y ajusta su calidad. Puedes ver qué se ha guardado, revisar el rendimiento al terminar la partida y recuperar tu configuración anterior. Los FPS que alcances dependen del juego y del equipo.',
     moreT: 'Y más',
     m1T: 'Modo consola', m1: 'Arranca directamente en Playnido y aparta las demás ventanas.',
     m2T: 'Modo escritorio', m2: 'Solo un launcher. Todo lo demás se queda como está.',
@@ -88,6 +88,7 @@
     $$('[data-i18n]').forEach(function (el) { var k = el.getAttribute('data-i18n'), v = d[k] != null ? d[k] : EN[k]; if (v != null && el.innerHTML !== v) el.innerHTML = v; });
     a = a || {}; var A = function (k) { return a[k] || ATTR.en[k]; };
     document.documentElement.lang = l;
+    document.dispatchEvent(new Event('pn-language'));
     document.title = A('title');
     var pb = $('.play'); if (pb) pb.setAttribute('aria-label', A('play'));
     var v = $('#trailer'); if (v) v.setAttribute('aria-label', A('video'));
@@ -143,11 +144,5 @@
     });
   });
 
-  // tráiler: se carga solo al pulsar (pesa), y el botón grande se quita
-  var tv = $('.tv'), vid = $('#trailer'), pb = $('.play');
-  if (tv && vid && pb) {
-    vid.controls = false;   // los controles salen al empezar (sin JS se ven siempre)
-    pb.addEventListener('click', function () { tv.classList.add('on'); vid.controls = true; vid.preload = 'auto'; var p = vid.play(); if (p && p.catch) p.catch(function () {}); vid.focus(); });
-    vid.addEventListener('play', function () { tv.classList.add('on'); vid.controls = true; });
-  }
+  // El reproductor de la portada se inicia en home.js.
 })();

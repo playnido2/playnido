@@ -18,7 +18,7 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Playnido logo, a nest full of consoles, with the text: Your PC, as a console. Free for Windows 10 and 11.">
+<meta property="og:image:alt" content="Playnido game library with a sample collection of PC and console games.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Playnido: your PC, as a console">
 <meta name="twitter:description" content="A free, console-style game launcher for Windows, made for the couch and the controller.">
@@ -31,6 +31,8 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="home.css">
+<link rel="preload" href="img/juegos-1600.webp" as="image">
 <script>document.documentElement.className = 'js';</script>
 </head>
 <body class="home">
@@ -38,9 +40,9 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="./">Play<b>nido</b></a>
+    <a class="logo" href="./"><svg viewBox="0 0 28 30" aria-hidden="true"><path fill="#d1ecff" d="M1 0l26 11v8L1 8Z"/><path fill="#76baff" d="M1 22l26-11v8L1 30Z"/></svg>Play<b>nido</b></a>
     <nav aria-label="Main">
-      <a href="#tour" data-i18n="nTour">Tour</a><a href="#consoles" data-i18n="nCon">Consoles</a><a href="#faq" data-i18n="nFaq">FAQ</a>
+      <a href="#tour" data-i18n="nTour">Tour</a><a href="#fps" data-i18n="fpsK">Target FPS</a><a href="#consoles" data-i18n="nCon">Consoles</a><a href="#faq" data-i18n="nFaq">FAQ</a>
       <a class="acc" href="cuenta.html" data-i18n="nAcct">Your account</a>
       <select class="langSel" id="lang" aria-label="Language"><option value="en">English</option></select>
       <a class="mini" href="https://github.com/playnido2/playnido-launcher/releases/latest/download/PlaynidoSetup.exe" data-i18n="dlShort">Download</a>
@@ -51,9 +53,10 @@
 <main id="main">
 <section class="hero">
   <div class="wrap">
+    <div class="headline">
     <div class="kick" data-i18n="kick">Free for Windows 10 and 11</div>
-    <h1 data-i18n="h1">Your PC,<br><span>as a console.</span></h1>
-    <p class="lead" data-i18n="lead">A free launcher made for the couch and the controller. All your games, your consoles, your apps and your friends, in one full-screen place.</p>
+    <h1 data-i18n="h1">Your PC.<br><span>Your console.</span></h1>
+    <p class="lead" data-i18n="lead">Pick up your controller. Open your PC library, switch to your console or join friends, all from the couch.</p>
     <div class="cta">
       <a class="btn" href="https://github.com/playnido2/playnido-launcher/releases/latest/download/PlaynidoSetup.exe">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1zM5 19a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1z"/></svg>
@@ -62,9 +65,18 @@
       <span class="small"><span data-i18n="dlMeta">PlaynidoSetup.exe · 64-bit · No ads, no account</span><br>
         <a href="https://github.com/playnido2/playnido-launcher/releases/latest/download/Playnido-win32-x64.zip" data-i18n="zip">Portable .zip</a></span>
     </div>
-    <div class="tv">
-      <video id="trailer" src="media/Playnido-trailer.mp4" poster="media/trailer-poster.webp" controls preload="none" playsinline aria-label="Playnido trailer"></video>
-      <button class="play" type="button" aria-label="Play the trailer"><span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></i><span data-i18n="watch">Watch the trailer</span></span></button>
+    </div>
+    <div class="showcase">
+      <div class="tv">
+        <video id="trailer" src="media/Playnido-trailer.mp4" poster="img/juegos-1600.webp" controls preload="none" playsinline aria-label="Playnido trailer" width="1600" height="900"></video>
+        <button class="play" type="button" aria-label="Play the trailer" aria-controls="trailer"><span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></i><span data-i18n="watch">Watch the trailer</span><time datetime="PT34S">0:34</time></span></button>
+      </div>
+      <div class="show-nav">
+        <button type="button" class="shot-back" aria-label="Previous">‹</button>
+        <span class="shot-pages"></span>
+        <button type="button" class="shot-next" aria-label="Next">›</button>
+        <span class="shot-name" aria-live="polite"></span>
+      </div>
     </div>
   </div>
 </section>
@@ -81,8 +93,8 @@
 <section class="blk" id="tour" aria-labelledby="tourT">
   <div class="wrap">
     <div class="kick" data-i18n="tourK">A quick tour</div>
-    <h2 id="tourT" data-i18n="tourT">Everything, one button away.</h2>
-    <p class="sub" data-i18n="tourS">Playnido looks and works like a console menu. Move with the stick, press A, and switch sections with the shoulder buttons.</p>
+    <h2 id="tourT" data-i18n="tourT">Take the controls.</h2>
+    <p class="sub" data-i18n="tourS">Explore the launcher with the tabs or arrow keys. The screenshots use a sample library.</p>
     <div class="tabbar" role="tablist" aria-label="Sections">
       <span class="lb" aria-hidden="true">LB</span>
       <button role="tab" id="t-games" aria-controls="p-games" aria-selected="true" data-i18n="tGames">Games</button>
@@ -104,7 +116,7 @@
     <div class="panel" role="tabpanel" id="p-console" aria-labelledby="t-console" hidden>
       <div class="shot"><img src="img/consola-1600.webp" srcset="img/consola-800.webp 800w, img/consola-1600.webp 1600w" sizes="(max-width:900px) 100vw, 700px" alt="Console section" width="1600" height="900" loading="lazy"></div>
       <div><h3 data-i18n="pConT">Your consoles, on your PC.</h3>
-      <p data-i18n="pCon">Play your PS5, Xbox Series or Switch 2 through a capture card, or your PS5 and Xbox over Remote Play without one. Same controller, same menu.</p></div>
+      <p data-i18n="pCon">Play your PS5, Xbox Series, Switch or Switch 2 through a capture card, or your PS5 and Xbox over Remote Play without one. Same controller, same menu.</p></div>
     </div>
     <div class="panel" role="tabpanel" id="p-friends" aria-labelledby="t-friends" hidden>
       <div class="shot"><img src="img/pn_friend-1600.webp" srcset="img/pn_friend-800.webp 800w, img/pn_friend-1600.webp 1600w" sizes="(max-width:900px) 100vw, 700px" alt="A friend's profile" width="1600" height="900" loading="lazy"></div>
@@ -143,12 +155,12 @@
 <section class="blk" id="fps" aria-labelledby="fpsT">
   <div class="wrap">
     <div class="kick" data-i18n="fpsK">Target FPS</div>
-    <h2 id="fpsT" data-i18n="fpsT">Pick your FPS. Playnido does the rest.</h2>
-    <p class="sub" data-i18n="fpsS">Choose the frame rate you want, like 120 FPS on a 120 Hz TV, and Playnido sets up each PC game for your graphics card.</p>
+    <h2 id="fpsT" data-i18n="fpsT">Set one frame rate.</h2>
+    <p class="sub" data-i18n="fpsS">Choose your FPS target. Playnido adjusts the settings it recognises for each game and GPU.</p>
     <div class="panel">
       <div class="shot"><img src="img/fps-1600.webp" srcset="img/fps-800.webp 800w, img/fps-1600.webp 1600w" sizes="(max-width:900px) 100vw, 700px" alt="Target FPS for a game" width="1600" height="900" loading="lazy"></div>
-      <div><h3 data-i18n="fpsH">Upscaling and frame generation, picked for you.</h3>
-      <p data-i18n="fpsP">DLSS, FSR or XeSS when the game has them, and frame generation with DLSS, FSR, XeSS, NVIDIA Smooth Motion or AMD Fluid Motion Frames. If a game lacks them, OptiScaler can add upscaling, and frame generation in DirectX 12 games. Playnido also caps the frame rate, adjusts the graphics settings of supported games and fine-tunes them after each session. Competitive games never get frame generation, and you can turn it off for any game.</p></div>
+      <div><h3 data-i18n="fpsH">See what changed.</h3>
+      <p data-i18n="fpsP">On supported games, Playnido selects an available upscaler such as DLSS, FSR or XeSS and adjusts its quality. Check which settings were saved, review performance after playing or restore your previous settings. The achievable frame rate depends on your game and hardware.</p></div>
     </div>
   </div>
 </section>
@@ -156,10 +168,10 @@
 <section class="blk" id="consoles" aria-labelledby="conT">
   <div class="wrap">
     <div class="kick" data-i18n="conK">Consoles</div>
-    <h2 id="conT" data-i18n="conT">Your PS5, Xbox or Switch, in a window of your PC.</h2>
+    <h2 id="conT" data-i18n="conT">Your console, on your PC.</h2>
     <p class="sub" data-i18n="conS">Two ways to play your console inside Playnido, with the same controller and the same menu.</p>
     <div class="two">
-      <div class="box"><span class="tag" data-i18n="capTag">Capture card</span><h3 data-i18n="capT">Almost no lag</h3>
+      <div class="box"><span class="tag" data-i18n="capTag">Capture card</span><h3 data-i18n="capT">Play over HDMI</h3>
         <p data-i18n="cap">Connect your PS5, Xbox Series or Switch 2 through a capture card and play it full screen. The capture app, Playnido Capture, comes included.</p></div>
       <div class="box"><span class="tag" data-i18n="rpTag">Remote Play</span><h3 data-i18n="rpT">No extra hardware</h3>
         <p data-i18n="rp">No capture card? Stream your PS5 or Xbox Series over your home network. Set it up once and that's it.</p></div>
@@ -243,6 +255,8 @@
     <p class="verify">About this app · Admitad verification code: d236</p>
   </div>
 </footer>
+<dialog class="viewer"><button type="button" class="close-shot" aria-label="Close">×</button><img alt="" width="1600" height="900"></dialog>
 <script src="site.js" defer></script>
+<script src="home.js" defer></script>
 </body>
 </html>
