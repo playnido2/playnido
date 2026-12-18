@@ -2,13 +2,14 @@
   'use strict';
   const $ = s => document.querySelector(s);
   const trailer = $('#trailer'), play = $('.play'), screen = $('.tv');
-  const pages = $('.shot-pages');
+  const pages = $('.shot-pages'), clip = $('.play-clip');
   const slides = [
+    ['trailer',''],
     ['juegos','t-games'],['consola','t-console'],['fps','fpsT'],
     ['tienda2','t-store'],['progreso','t-progress'],['pn_friend','t-friends']
   ];
   let position = 0;
-  const label = i => document.getElementById(slides[i][1])?.textContent || slides[i][0];
+  const label = i => i===0 ? (spanish()?'Tráiler':'Trailer') : document.getElementById(slides[i][1])?.textContent || slides[i][0];
   const dots = slides.map((slide,i) => {
     const button = document.createElement('button');
     button.type = 'button';
@@ -16,13 +17,14 @@
     pages.append(button);
     return button;
   });
-  const image = i => 'img/'+slides[i][0]+'-1600.webp';
+  const image = i => i===0 ? 'media/trailer-poster.webp?v=play100amigos' : 'img/'+slides[i][0]+'-1600.webp';
   const lang = () => document.documentElement.lang;
   const spanish = () => lang() === 'es';
   const viewer = $('.viewer');
   const zooms = [];
   function show(i) {
     position = (i+slides.length)%slides.length;
+    clip.hidden = position !== 0;
     trailer.poster = image(position);
     if (screen.classList.contains('on')) {
       trailer.pause();
@@ -46,11 +48,18 @@
     screen.classList.add('on');
     trailer.controls = true;
   }
-  play.onclick = () => {
+  function sourceFor(brief) {
+    return 'media/Playnido-'+(brief?'30s':'trailer')+(spanish()?'-es':'')+'.mp4?v=play100amigos';
+  }
+  function playMovie(brief) {
+    const source = sourceFor(brief);
+    if (trailer.getAttribute('src') !== source) trailer.src = source;
     showPlayer();
     trailer.play().catch(() => { if (!trailer.error) trailer.controls = true; });
     trailer.focus({preventScroll:true});
-  };
+  }
+  play.onclick = () => playMovie(false);
+  clip.onclick = () => playMovie(true);
   trailer.addEventListener('play',showPlayer);
   trailer.addEventListener('ended',() => {
     if (!document.fullscreenElement) show(position);
@@ -87,7 +96,14 @@
       tr:['Önceki','Sonraki','Kapat','Büyüt'],ru:['Назад','Далее','Закрыть','Увеличить']
     };
     const words = copy[lang()] || copy.en;
-    const source = 'media/Playnido-trailer'+(spanish()?'-es':'')+'.mp4';
+    const source = sourceFor(false);
+    clip.setAttribute('aria-label', ($('.play [data-i18n="watch"]')?.textContent || label(0)) + ' · 30 s');
+    const credits = {
+      en:'Trailer credits',es:'Créditos del tráiler',de:'Trailer-Abspann',fr:'Générique de la bande-annonce',
+      it:'Crediti del trailer',pt:'Créditos do trailer',ja:'トレーラーのクレジット',ko:'트레일러 크레딧',
+      zh:'预告片制作信息',tr:'Fragman jeneriği',ru:'Авторы трейлера'
+    };
+    $('.trailer-credits').textContent = credits[lang()] || credits.en;
     if (trailer.getAttribute('src')!==source) {
       trailer.pause();
       trailer.src=source;

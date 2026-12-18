@@ -30,6 +30,11 @@
 .showcase{position:relative;min-width:0;margin-right:-3%}
 .tv{border-radius:18px;padding:3px;background:linear-gradient(135deg,#88add97a,#33496566 40%,#5d85a978);box-shadow:0 26px 56px #0007,0 0 85px #1c52c04d;margin:0 0 13px;width:100%}
 .tv video{height:auto;object-fit:contain;display:block;width:100%;border-radius:15px}
+.play-clip{position:absolute;top:6%;right:3.3%;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:36px;padding:5px 13px 5px 8px;color:#f4f9ff;background:#061126de;border:1px solid #cfe7ff5c;box-shadow:0 3px 14px #0005;border-radius:20px;cursor:pointer;font:680 15px/1 var(--disp)}
+.play-clip svg{height:20px;color:#bce1ff}
+.play-clip:is(:hover,:focus-visible){background:#133d65;border-color:#bee6ff}
+.play-clip[hidden],.tv.on .play-clip,.no-js .play-clip{display:none}
+@media(max-width:500px){.play-clip{font-size:13px;min-height:32px;padding-inline:5px 10px}}
 .tv .play{inset:3px;place-items:end center;padding:0 0 3.8%;background:linear-gradient(transparent 65%,#030819ce);border-radius:15px;outline-offset:6px}
 .play>span{padding:8px 17px 8px 9px;gap:11px;box-shadow:0 5px 25px #0006;font-size:16px;background:#0d1a2de8;border-color:#cfe7ff5c}
 .play>span>span{padding:0;border:0;background:none;font-size:inherit;backdrop-filter:none}
